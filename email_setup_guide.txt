@@ -1,0 +1,49 @@
+EMAIL SETUP GUIDE FOR XAMPP
+============================
+
+To ensure emails are sent directly to examsetuu@gmail.com without warnings:
+
+1. CONFIGURE XAMPP MAIL SERVER:
+   - Open XAMPP Control Panel
+   - Click on "Config" button for Apache
+   - Select "php.ini"
+   - Find the [mail function] section
+   - Update these settings:
+   
+   [mail function]
+   SMTP = localhost
+   smtp_port = 25
+   sendmail_from = noreply@yourdomain.com
+   sendmail_path = "\"C:\xampp\sendmail\sendmail.exe\" -t"
+   
+2. CONFIGURE SENDMAIL:
+   - Go to C:\xampp\sendmail\
+   - Open sendmail.ini
+   - Update the settings:
+   
+   [sendmail]
+   smtp_server=smtp.gmail.com
+   smtp_port=587
+   smtp_ssl=tls
+   auth_username=examsetuu@gmail.com
+   auth_password=your_app_password
+   force_sender=examsetuu@gmail.com
+   
+3. GMAIL SETUP:
+   - Enable 2-factor authentication on your Gmail account
+   - Generate an App Password for the website
+   - Use the App Password in sendmail.ini
+   
+4. TEST EMAIL:
+   - Restart Apache in XAMPP
+   - Submit a contact form
+   - Check examsetuu@gmail.com inbox
+   
+Note: The current setup suppresses warnings and logs emails to database as backup.
+All contact queries are saved in the database and accessible through admin panel.
+
+For production, consider using a proper SMTP service like:
+- Gmail SMTP
+- SendGrid
+- Mailgun
+- Amazon SES
